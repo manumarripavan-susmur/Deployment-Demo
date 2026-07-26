@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Tax.Help - Professional Tax and Business Services. Calculate your withholding tax, track your return, and consult our tax professionals.">
+  <title>Tax.Help - Professional Tax & Business Services</title>
+
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="index.css">
+
+  <!-- FontAwesome for Premium Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+  <!-- ==========================================================================
+       LOGIN PAGE (PROSERIES STYLE)
+       ========================================================================== -->
+  <div id="login-view" class="login-container">
+    <div class="login-card">
+      <div class="login-header">
+        <div class="login-logo">
+          Taxation<span>Site</span>
+        </div>
+        <div class="login-tagline">Professional Tax Preparation Portal</div>
+        <span class="login-badge">Secure Access</span>
+      </div>
+
+      <form id="login-form" onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label for="login-username" class="form-label">Email or User ID</label>
+          <input type="text" id="login-username" class="form-input" placeholder="Enter your email or user ID" required>
+        </div>
+
+        <div class="form-group">
+          <label for="login-password" class="form-label">Password</label>
+          <input type="password" id="login-password" class="form-input" placeholder="Enter your password" required>
+          <div id="login-error" class="error-message">
+            <i class="fa-solid fa-circle-exclamation"></i> Invalid User ID or Password.
+          </div>
+        </div>
+
+        <div class="form-options">
+          <label class="remember-me">
+            <input type="checkbox" id="remember-chk"> Remember me
+          </label>
+          <a href="#" class="forgot-link"
+            onclick="alert('Forgot details? For security demonstration, use any username & password to login.')">Forgot
+            User ID or password?</a>
+        </div>
+
+        <button type="submit" class="login-btn">Sign In</button>
+      </form>
+
+      <div class="login-footer">
+        <p>New to ProSeries? <a href="#" class="create-account-link"
+            onclick="alert('Account creation is managed by your tax firm administrator.')">Create an account</a></p>
+
+        <div class="secure-badge-container">
+          <i class="fa-solid fa-lock"></i>
+          <span>Secure 256-bit SSL Encryption</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ==========================================================================
+       MAIN TAXATION WEBSITE (TAX.HELP)
+       ========================================================================== -->
+  <div id="site-view" class="site-container">
+
+    <!-- TOP BAR -->
+    <div class="top-bar">
+      <div class="top-bar-left">
+        <a href="https://www.google.com/maps/search/?api=1&query=2251+Double+Creek+Dr.+STE+504+Round+Rock,+TX+78664,+USA"
+          target="_blank" class="top-bar-item" style="color: inherit; text-decoration: none;">
+          <i class="fa-solid fa-location-dot"></i>
+          <span>2251 Double Creek Dr. STE 504 Round Rock, TX 78664, USA</span>
+        </a>
+        <div class="top-bar-item">
+          <i class="fa-solid fa-phone"></i>
+          <span>8185988526</span>
+        </div>
+      </div>
+      <div class="top-bar-right">
+        <a href="#" class="top-bar-link">CART $0.00</a>
+        <span style="color:#404040">|</span>
+        <a href="#" class="top-bar-link">REGISTER</a>
+        <span style="color:#404040">|</span>
+        <a href="#" class="top-bar-link" style="color:var(--text-white)"><i class="fa-solid fa-user-tie"
+            style="margin-right: 5px;"></i>CLIENT LOGIN</a>
+      </div>
+    </div>
+
+    <!-- MAIN HEADER -->
+    <header class="main-header">
+      <div class="logo" id="logo-btn" style="cursor: pointer;">
+        Tax<span>(Shiva Berla)</span>
+      </div>
+
+      <nav>
+        <ul class="nav-menu">
+          <li class="nav-item"><a class="nav-link active" onclick="switchView('home-view', this)">Home</a></li>
+          <li class="nav-item"><a class="nav-link" onclick="switchView('about-view', this)">About Us</a></li>
+          <li class="nav-item"><a class="nav-link" onclick="switchView('services-view', this)">Services</a></li>
+          <li class="nav-item"><a class="nav-link" onclick="switchView('contact-view', this)">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button class="appointment-btn"
+          onclick="switchView('contact-view', document.querySelector('.nav-link[onclick*=\'contact-view\']'))">Appointment!</button>
+        <button class="signout-btn" onclick="handleLogout()"><i class="fa-solid fa-right-from-bracket"></i> Sign
+          Out</button>
+      </div>
+    </header>
+
+    <main style="flex: 1;">
+
+      <!-- ==========================================================================
+           1. HOME PAGE VIEW
+           ========================================================================== -->
+      <section id="home-view" class="view-section active">
+        <!-- HERO BANNER -->
+        <div class="hero-banner">
+          <div class="hero-content">
+            <h1 class="hero-title">Professional Tax/Business Service</h1>
+            <p class="hero-subtitle">Our courses are built in partnership with technology leaders and are relevant to
+              industry needs.</p>
+            <div class="hero-buttons">
+              <button class="btn-primary"
+                onclick="switchView('contact-view', document.querySelector('.nav-link[onclick*=\'contact-view\']'))">Free
+                Consultation</button>
+              <button class="btn-secondary"
+                onclick="switchView('about-view', document.querySelector('.nav-link[onclick*=\'about-view\']'))">More
+                About Us</button>
+            </div>
+          </div>
+
+          <div class="hero-image-container">
+            <img src="assets/hero_advisor.png" alt="Tax Planning Professional" class="hero-img">
+            <div class="hero-img-caption">Tax Planning & Preparation</div>
+          </div>
+        </div>
+
+        <!-- QUICK SERVICES SECTION -->
+        <section class="quick-tools-section">
+          <div class="grid-4-cols">
+
+            <!-- Card 1: Status Tracker -->
+            <div class="tool-card">
+              <div class="tool-icon" style="background-color:#fee2e2; color:#ef4444;">
+                <i class="fa-solid fa-user-check"></i>
+              </div>
+              <h3 class="tool-title">Check Status Of Your Return</h3>
+              <p class="tool-desc">We are ready to provide you with up-to-date refund information online, by phone, or
+                during personal meeting.</p>
+              <button class="tool-btn" onclick="openDrawer('status-drawer')">Read More</button>
+            </div>
+
+            <!-- Card 2: Withholding Calculator -->
+            <div class="tool-card">
+              <div class="tool-icon" style="background-color:#e0f2fe; color:#0284c7;">
+                <i class="fa-solid fa-calculator"></i>
+              </div>
+              <h3 class="tool-title">Withholding Calculator</h3>
+              <p class="tool-desc">If you are an employee, you can apply for help to decide whether you need to give
+                your employer a new form W-4.</p>
+              <button class="tool-btn" onclick="openDrawer('calc-drawer')">Read More</button>
+            </div>
+
+            <!-- Card 3: Property Taxes -->
+            <div class="tool-card">
+              <div class="tool-icon" style="background-color:#dcfce7; color:#15803d;">
+                <i class="fa-solid fa-house-chimney-crack"></i>
+              </div>
+              <h3 class="tool-title">Property Taxes</h3>
+              <p class="tool-desc">If you need help paying property tax, wish to apply for a property tax refund etc.,
+                our tax specialists are here for you.</p>
+              <button class="tool-btn" onclick="openDrawer('property-drawer')">Read More</button>
+            </div>
+
+            <!-- Card 4: Business Setup -->
+            <div class="tool-card">
+              <div class="tool-icon" style="background-color:#fef9c3; color:#a16207;">
+                <i class="fa-solid fa-building-columns"></i>
+              </div>
+              <h3 class="tool-title">Own a Business?</h3>
+              <p class="tool-desc">As a business owner, you must know all tax pitfalls, that's why our business planning
+                department is working for you.</p>
+              <button class="tool-btn" onclick="openDrawer('business-drawer')">Read More</button>
+            </div>
+
+          </div>
+        </section>
+      </section>
+
+      <!-- ==========================================================================
+           2. ABOUT US VIEW
+           ========================================================================== -->
+      <section id="about-view" class="view-section">
+        <div class="about-hero">
+          <h2 class="about-hero-title">About Our Firm</h2>
+          <p class="about-hero-desc">We combine industry expertise with innovative tax technologies to support
+            individuals and businesses nationwide.</p>
+        </div>
+
+        <div class="about-content">
+          <div class="about-grid">
+            <div class="about-text">
+              <h3>Helping You Navigate the Complexity of Taxation</h3>
+              <p>For over 15 years, Tax.Help has provided comprehensive financial solutions that allow our clients to
+                focus on growing their wealth and business operations. Our partnerships with technology leaders keep us
+                agile and efficient.</p>
+              <p>Our team comprises certified tax professionals, former auditors, and financial advisors dedicated to
+                protecting your bottom line. We prioritize transparency, responsiveness, and absolute security in
+                handling your data.</p>
+
+              <div class="stats-grid">
+                <div class="stat-card">
+                  <div class="stat-number">15K+</div>
+                  <div class="stat-label">Tax Returns Filed</div>
+                </div>
+                <div class="stat-card">
+                  <div class="stat-number">99.4%</div>
+                  <div class="stat-label">Client Satisfaction</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="about-text"
+              style="background-color: var(--bg-light); padding: 40px; border-radius: var(--border-radius); border: 1px solid var(--border-color);">
+              <h4
+                style="font-family: var(--font-title); font-size: 1.5rem; font-weight: 700; margin-bottom: 15px; color: var(--primary-color);">
+                Our Core Commitments</h4>
+              <ul style="list-style: none; display: flex; flex-direction: column; gap: 20px; margin-top: 15px;">
+                <li style="display: flex; gap: 15px; align-items: flex-start;">
+                  <div
+                    style="background-color: var(--primary-color); color: var(--text-white); width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 0.9rem;">
+                    <i class="fa-solid fa-shield-halved"></i>
+                  </div>
+                  <div>
+                    <h5 style="font-weight: 700; margin-bottom: 3px;">Data Security</h5>
+                    <p style="font-size: 0.85rem; color: var(--text-muted);">Employing 256-bit encryption and advanced
+                      cybersecurity protocols to keep your data safe.</p>
+                  </div>
+                </li>
+                <li style="display: flex; gap: 15px; align-items: flex-start;">
+                  <div
+                    style="background-color: var(--accent-cyan); color: var(--text-white); width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 0.9rem;">
+                    <i class="fa-solid fa-chart-line"></i>
+                  </div>
+                  <div>
+                    <h5 style="font-weight: 700; margin-bottom: 3px;">Maximized Returns</h5>
+                    <p style="font-size: 0.85rem; color: var(--text-muted);">Leaving no stone unturned to secure the
+                      highest deductions and refunds allowed by tax laws.</p>
+                  </div>
+                </li>
+                <li style="display: flex; gap: 15px; align-items: flex-start;">
+                  <div
+                    style="background-color: var(--secondary-color); color: var(--text-white); width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 0.9rem;">
+                    <i class="fa-solid fa-headset"></i>
+                  </div>
+                  <div>
+                    <h5 style="font-weight: 700; margin-bottom: 3px;">Year-Round Support</h5>
+                    <p style="font-size: 0.85rem; color: var(--text-muted);">We don't close shop in April. Our tax
+                      experts are here to advise you all 365 days of the year.</p>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==========================================================================
+           3. SERVICES VIEW
+           ========================================================================== -->
+      <section id="services-view" class="view-section">
+        <div class="services-container">
+          <div class="services-header">
+            <h2 class="services-title">Services Overview</h2>
+            <p class="services-subtitle">Tailored financial strategies and tax compliance services for individuals and
+              corporations.</p>
+          </div>
+
+          <div class="services-list">
+
+            <!-- Service 1 -->
+            <div class="service-card">
+              <div class="service-card-body">
+                <div class="service-icon-box">
+                  <i class="fa-solid fa-user"></i>
+                </div>
+                <h3 class="service-name">Individual Tax Prep</h3>
+                <p class="service-text">Complete tax return filings structured to find every rebate and credit
+                  available, minimizing your personal liability.</p>
+                <ul class="service-features-list">
+                  <li><i class="fa-solid fa-check"></i> W-2 & 1099 Filings</li>
+                  <li><i class="fa-solid fa-check"></i> Capital Gains Strategies</li>
+                  <li><i class="fa-solid fa-check"></i> Family Tax Credit Audits</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Service 2 -->
+            <div class="service-card">
+              <div class="service-card-body">
+                <div class="service-icon-box" style="background-color: #fef3c7; color: #d97706;">
+                  <i class="fa-solid fa-briefcase"></i>
+                </div>
+                <h3 class="service-name">Corporate Tax Strategy</h3>
+                <p class="service-text">Optimize your business structure and corporate tax alignment to secure
+                  operational growth and compliance safety.</p>
+                <ul class="service-features-list">
+                  <li><i class="fa-solid fa-check"></i> Multi-State Filings</li>
+                  <li><i class="fa-solid fa-check"></i> R&D Tax Credit Advisory</li>
+                  <li><i class="fa-solid fa-check"></i> IRS Representation</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Service 3 -->
+            <div class="service-card">
+              <div class="service-card-body">
+                <div class="service-icon-box" style="background-color: #dcfce7; color: #16a34a;">
+                  <i class="fa-solid fa-magnifying-glass-chart"></i>
+                </div>
+                <h3 class="service-name">Audit & Representation</h3>
+                <p class="service-text">Professional advice and protective services in dealing with local, state, and
+                  federal tax authority audits.</p>
+                <ul class="service-features-list">
+                  <li><i class="fa-solid fa-check"></i> Audit Defense Support</li>
+                  <li><i class="fa-solid fa-check"></i> Tax Settlement Claims</li>
+                  <li><i class="fa-solid fa-check"></i> Direct IRS Relations</li>
+                </ul>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- ==========================================================================
+           4. CONTACT VIEW
+           ========================================================================== -->
+      <section id="contact-view" class="view-section">
+        <div class="contact-container">
+          <div class="contact-grid">
+
+            <!-- Info Panel -->
+            <div class="contact-info-panel">
+              <div class="contact-info-header">
+                <h3>Get in Touch</h3>
+                <p>Have questions about your filings, tax credits, or consulting sessions? Drop us a line or call our
+                  helpline.</p>
+              </div>
+
+              <div class="contact-details">
+                <div class="contact-detail-item">
+                  <div class="contact-detail-icon"><i class="fa-solid fa-envelope"></i></div>
+                  <div class="contact-detail-text">
+                    <h4>Email Support</h4>
+                    <p>hello@tax.help</p>
+                  </div>
+                </div>
+                <div class="contact-detail-item">
+                  <div class="contact-detail-icon"><i class="fa-solid fa-phone"></i></div>
+                  <div class="contact-detail-text">
+                    <h4>Direct Line</h4>
+                    <p>8185988526</p>
+                  </div>
+                </div>
+                <div class="contact-detail-item">
+                  <div class="contact-detail-icon"><i class="fa-solid fa-location-dot"></i></div>
+                  <div class="contact-detail-text">
+                    <h4>Location</h4>
+                    <a href="https://www.google.com/maps/search/?api=1&query=2251+Double+Creek+Dr.+STE+504+Round+Rock,+TX+78664,+USA"
+                      target="_blank" style="color: inherit; text-decoration: underline; font-weight: 500;">
+                      2251 Double Creek Dr. STE 504<br>Round Rock, TX 78664, USA
+                    </a>
+                  </div>
+                </div>
+                <div class="contact-detail-item">
+                  <div class="contact-detail-icon"><i class="fa-solid fa-clock"></i></div>
+                  <div class="contact-detail-text">
+                    <h4>Support Hours</h4>
+                    <p>Mon - Fri: 8AM - 6PM</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Google Maps Embed -->
+              <div class="contact-map" style="margin-top: 20px;">
+                <iframe
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3424.364426549242!2d-97.66318992383804!3d30.510757274693903!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8644cf8b07aa22a7%3A0xe54e60155b9e289f!2s2251%20Double%20Creek%20Dr%20%23504%2C%20Round%20Rock%2C%20TX%2078664!5e0!3m2!1sen!2sus!4v1700000000000!5m2!1sen!2sus"
+                  width="100%" height="220" style="border:0; border-radius: 8px; box-shadow: var(--shadow-sm);"
+                  allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+              </div>
+
+              <div style="font-size: 0.8rem; color: #a3a3a3;">
+                Secure connection ensured. We protect your privacy under strict privacy policies.
+              </div>
+            </div>
+
+            <!-- Form Panel -->
+            <div class="contact-form-panel">
+              <h3 class="contact-form-title">Request a Consultation</h3>
+
+              <div id="form-success" class="form-success-alert">
+                <i class="fa-solid fa-circle-check" style="margin-right: 8px;"></i>
+                Thank you! Your message was submitted. Our team will contact you shortly.
+              </div>
+
+              <form id="contact-form" onsubmit="handleContactSubmit(event)">
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label for="contact-name" class="form-label">Full Name</label>
+                    <input type="text" id="contact-name" class="form-input" placeholder="Your name" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="contact-email" class="form-label">Email Address</label>
+                    <input type="email" id="contact-email" class="form-input" placeholder="you@example.com" required>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="contact-phone" class="form-label">Phone Number</label>
+                  <input type="tel" id="contact-phone" class="form-input" placeholder="123-456-7890">
+                </div>
+
+                <div class="form-group">
+                  <label for="contact-subject" class="form-label">Service Required</label>
+                  <select id="contact-subject" class="form-input" required>
+                    <option value="" disabled selected>Select service</option>
+                    <option value="personal">Individual Tax Preparation</option>
+                    <option value="corporate">Corporate Tax Filings</option>
+                    <option value="calculator">Withholding Calculation Assistance</option>
+                    <option value="property">Property Tax Help</option>
+                    <option value="other">General Consultation</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="contact-message" class="form-label">Message Details</label>
+                  <textarea id="contact-message" class="form-input textarea-input"
+                    placeholder="Describe your tax requirements..." required></textarea>
+                </div>
+
+                <button type="submit" class="contact-submit-btn">Send Message</button>
+              </form>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- MAIN FOOTER -->
+    <footer class="main-footer">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-logo">Tax<span>(Shiva Berla)</span></div>
+          <p class="footer-about">Providing first-rate tax planning, preparation, and advisory services. Partnering with
+            you to secure a solid financial future.</p>
+        </div>
+        <div>
+          <h4 class="footer-section-title">Useful Links</h4>
+          <ul class="footer-links">
+            <li><a class="footer-link"
+                onclick="switchView('home-view', document.querySelector('.nav-link[onclick*=\'home-view\']'))">Home</a>
+            </li>
+            <li><a class="footer-link"
+                onclick="switchView('about-view', document.querySelector('.nav-link[onclick*=\'about-view\']'))">About
+                Us</a></li>
+            <li><a class="footer-link"
+                onclick="switchView('services-view', document.querySelector('.nav-link[onclick*=\'services-view\']'))">Services</a>
+            </li>
+            <li><a class="footer-link"
+                onclick="switchView('contact-view', document.querySelector('.nav-link[onclick*=\'contact-view\']'))">Contact</a>
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-section-title">Support Portal</h4>
+          <ul class="footer-links">
+            <li><a href="#" class="footer-link"
+                onclick="alert('Help center is available inside your client portal dashboard.')">Client Center</a></li>
+            <li><a href="#" class="footer-link"
+                onclick="alert('Document upload is restricted to authorized tax clients.')">Upload Documents</a></li>
+            <li><a href="#" class="footer-link" onclick="alert('Privacy policies details.')">Privacy & Security</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-section-title">Contact</h4>
+          <p class="footer-about" style="margin-bottom:10px;">Email: support@tax.help</p>
+          <p class="footer-about">Toll Free: 1.800.123.4567</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Tax.Help. All rights reserved. Secure access managed under Intuit ProSeries authentication.</p>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- ==========================================================================
+       POPUP DRAWERS & MODALS
+       ========================================================================== -->
+
+  <!-- Drawer 1: Check Status Of Your Return -->
+  <div id="status-drawer" class="drawer-overlay" onclick="closeDrawerOnOverlay(event)">
+    <div class="drawer-content">
+      <button class="close-drawer" onclick="closeDrawer('status-drawer')">&times;</button>
+      <div class="drawer-header">
+        <h3 class="drawer-title">Check Status of Your Return</h3>
+      </div>
+
+      <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom: 20px;">
+        To check the progress of your tax return, please enter your Social Security Number (SSN) or Tax ID, and your
+        estimated Refund Amount.
+      </p>
+
+      <form class="tracker-form" onsubmit="trackReturn(event)">
+        <div class="form-group">
+          <label for="tracker-ssn" class="form-label">Social Security Number / Tax ID</label>
+          <input type="password" id="tracker-ssn" class="form-input" placeholder="***-**-****" maxlength="11" required>
+        </div>
+        <div class="form-group">
+          <label for="tracker-amount" class="form-label">Estimated Refund Amount ($)</label>
+          <input type="number" id="tracker-amount" class="form-input" placeholder="e.g. 1500" required>
+        </div>
+        <button type="submit" class="btn-primary" style="width: 100%;">Locate Refund Progress</button>
+      </form>
+
+      <!-- Interactive Tracker UI -->
+      <div id="tracker-status" class="tracker-status-box">
+        <h4 style="font-weight: 700; color: var(--primary-color); margin-bottom: 10px;" id="tracker-status-title">Return
+          Status: Processing</h4>
+        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 20px;" id="tracker-status-desc">We have
+          received your tax document. We are currently auditing and entering variables into our tax preparation engine.
+        </p>
+
+        <div class="tracker-progress">
+          <div class="tracker-progress-bar" id="tracker-bar"></div>
+
+          <div class="tracker-step" id="step-1">
+            <div class="step-dot"><i class="fa-solid fa-receipt"></i></div>
+            <div class="step-label">Received</div>
+          </div>
+
+          <div class="tracker-step" id="step-2">
+            <div class="step-dot"><i class="fa-solid fa-magnifying-glass"></i></div>
+            <div class="step-label">Auditing</div>
+          </div>
+
+          <div class="tracker-step" id="step-3">
+            <div class="step-dot"><i class="fa-solid fa-stamp"></i></div>
+            <div class="step-label">Approved</div>
+          </div>
+
+          <div class="tracker-step" id="step-4">
+            <div class="step-dot"><i class="fa-solid fa-hand-holding-dollar"></i></div>
+            <div class="step-label">Refund Sent</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Drawer 2: Withholding Calculator -->
+  <div id="calc-drawer" class="drawer-overlay" onclick="closeDrawerOnOverlay(event)">
+    <div class="drawer-content">
+      <button class="close-drawer" onclick="closeDrawer('calc-drawer')">&times;</button>
+      <div class="drawer-header">
+        <h3 class="drawer-title">Estimated Withholding Calculator</h3>
+      </div>
+
+      <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom: 20px;">
+        Use this estimator tool to see if you need to adjust your W-4 withholding. Set your details below to calculate
+        your estimated yearly tax balance.
+      </p>
+
+      <div class="calc-container">
+
+        <!-- Input 1: Gross Income -->
+        <div class="calc-row">
+          <div class="calc-row-header">
+            <span>Annual Gross Income:</span>
+            <span id="label-income">$75,000</span>
+          </div>
+          <input type="range" id="input-income" class="calc-slider" min="10000" max="250000" step="5000" value="75000"
+            oninput="calculateTax()">
+        </div>
+
+        <!-- Input 2: Withholding paid to date -->
+        <div class="calc-row">
+          <div class="calc-row-header">
+            <span>Withholding Tax Paid:</span>
+            <span id="label-withheld">$8,000</span>
+          </div>
+          <input type="range" id="input-withheld" class="calc-slider" min="0" max="60000" step="500" value="8000"
+            oninput="calculateTax()">
+        </div>
+
+        <!-- Input 3: Filing Status -->
+        <div class="calc-row">
+          <label class="form-label" style="margin-bottom:0;">Filing Status:</label>
+          <select id="input-status" class="form-input" style="background:#fff;" onchange="calculateTax()">
+            <option value="single" selected>Single Filer</option>
+            <option value="joint">Married Filing Jointly</option>
+            <option value="head">Head of Household</option>
+          </select>
+        </div>
+
+        <!-- Calculation Result -->
+        <div class="calc-result">
+          <span style="font-size: 0.85rem; font-weight:600; text-transform:uppercase; letter-spacing:0.5px;"
+            id="result-status-text">Estimated Refund</span>
+          <div class="calc-result-value" id="result-amount">$1,250</div>
+          <p style="font-size: 0.8rem; margin-top:10px; opacity: 0.8;">Note: This is a demo estimate based on standard
+            deductions. Consult a specialist for specific tax advice.</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Drawer 3: Property Taxes -->
+  <div id="property-drawer" class="drawer-overlay" onclick="closeDrawerOnOverlay(event)">
+    <div class="drawer-content">
+      <button class="close-drawer" onclick="closeDrawer('property-drawer')">&times;</button>
+      <div class="drawer-header">
+        <h3 class="drawer-title">Property Taxes Support</h3>
+      </div>
+
+      <p style="font-size:0.95rem; line-height: 1.6; color:var(--text-main); margin-bottom: 15px;">
+        Property taxes vary significantly by location and assessment values. Our team helps property owners with:
+      </p>
+
+      <ul
+        style="margin: 0 0 25px 20px; display:flex; flex-direction:column; gap:10px; font-size:0.9rem; color:var(--text-muted);">
+        <li><strong>Assessment Appeals:</strong> Reviewing and contesting overvalued assessments.</li>
+        <li><strong>Exemption Audits:</strong> Checking eligibility for homestead, senior, veteran, or disability
+          exemptions.</li>
+        <li><strong>Property Tax Rebates:</strong> Filing refund claims in qualified districts.</li>
+      </ul>
+
+      <div
+        style="background-color: var(--primary-light); padding:20px; border-radius:8px; border: 1px solid var(--border-color); text-align:center;">
+        <h4 style="color:var(--primary-color); font-weight: 700; margin-bottom:8px;">Need Property Tax Relief?</h4>
+        <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom: 15px;">Our regional tax planners can
+          analyze your local assessments to search for savings.</p>
+        <button class="btn-primary"
+          onclick="closeDrawer('property-drawer'); switchView('contact-view', document.querySelector('.nav-link[onclick*=\'contact-view\']'))">Schedule
+          Assessment Review</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Drawer 4: Business Owners Setup -->
+  <div id="business-drawer" class="drawer-overlay" onclick="closeDrawerOnOverlay(event)">
+    <div class="drawer-content">
+      <button class="close-drawer" onclick="closeDrawer('business-drawer')">&times;</button>
+      <div class="drawer-header">
+        <h3 class="drawer-title">Business Tax Advisory</h3>
+      </div>
+
+      <p style="font-size:0.95rem; line-height: 1.6; color:var(--text-main); margin-bottom: 15px;">
+        From LLC setups to corporate filings, business owners must navigate complex federal and state frameworks.
+      </p>
+
+      <div class="grid-4-cols" style="grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 25px;">
+        <div style="padding:15px; border:1.5px solid var(--border-color); border-radius:6px;">
+          <h4 style="font-weight: 700; font-size: 0.95rem; color:var(--primary-color); margin-bottom:5px;">Entity Setup
+          </h4>
+          <p style="font-size:0.8rem; color:var(--text-muted);">Structure choice consulting (C-Corp, S-Corp, LLC,
+            Partnership).</p>
+        </div>
+        <div style="padding:15px; border:1.5px solid var(--border-color); border-radius:6px;">
+          <h4 style="font-weight: 700; font-size: 0.95rem; color:var(--primary-color); margin-bottom:5px;">Write-Offs
+          </h4>
+          <p style="font-size:0.8rem; color:var(--text-muted);">Maximizing operations credits, auto expense, and
+            home-office deductions.</p>
+        </div>
+      </div>
+
+      <div
+        style="background-color: #fef9c3; padding:20px; border-radius:8px; border: 1px solid #fef08a; text-align:center;">
+        <h4 style="color:#a16207; font-weight: 700; margin-bottom:8px;">Unlock Enterprise Deductions</h4>
+        <p style="font-size:0.85rem; color:#854d0e; margin-bottom: 15px;">Get a comprehensive audit of your operating
+          ledger to lower taxable income.</p>
+        <button class="btn-primary" style="background-color: var(--secondary-color);"
+          onclick="closeDrawer('business-drawer'); switchView('contact-view', document.querySelector('.nav-link[onclick*=\'contact-view\']'))">Request
+          Business Analysis</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- JavaScript Logic -->
+  <script src="index.js"></script>
+</body>
+
+</html>
